@@ -1,0 +1,103 @@
+﻿<Window x:Class="RestaurantMenu.Windows.MovementAddWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Складская операция"
+        Height="500"
+        Width="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="WindowTitleText"
+                   Text="Регистрация операции"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock Text="Ингредиент"/>
+            <ComboBox x:Name="IngredientComboBox"
+                      Height="34"
+                      Margin="0,5,0,0"
+                      DisplayMemberPath="DisplayName"
+                      SelectedValuePath="ID"
+                      SelectionChanged="IngredientComboBox_SelectionChanged"/>
+        </StackPanel>
+
+        <TextBlock x:Name="StockText"
+                   Grid.Row="2"
+                   Text="Текущий остаток: —"
+                   Foreground="Gray"
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,15">
+            <TextBlock Text="Количество"/>
+            <TextBox x:Name="QuantityTextBox"
+                     Height="34"
+                     Padding="6"
+                     Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="4" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Дата"/>
+                <DatePicker x:Name="MovementDatePicker"
+                            Height="32"
+                            Margin="0,5,10,0"
+                            SelectedDateFormat="Short"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Время"/>
+                <TextBox x:Name="TimeTextBox"
+                         Height="32"
+                         Padding="6"
+                         Margin="0,5,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="5">
+            <TextBlock x:Name="NoteLabel"
+                       Text="Комментарий"/>
+            <TextBox x:Name="NoteTextBox"
+                     Height="65"
+                     Padding="6"
+                     Margin="0,5,0,0"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+            <Button x:Name="SaveButton"
+                    Content="Сохранить"
+                    Width="100"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="SaveButton_Click"/>
+            <Button Content="Отмена"
+                    Width="90"
+                    Height="35"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,105 @@
+﻿<Window x:Class="RestaurantMenu.Windows.RecipeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рецептура блюда"
+        Height="570"
+        Width="1000"
+        MinHeight="450"
+        MinWidth="750"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,20">
+            <TextBlock Text="Рецептура блюда"
+                       FontSize="24"
+                       FontWeight="SemiBold"/>
+
+            <TextBlock x:Name="DishNameText"
+                       FontSize="15"
+                       Foreground="Gray"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,15">
+
+            <Button x:Name="AddButton"
+                    Content="Добавить ингредиент"
+                    Width="155"
+                    Height="32"
+                    Margin="0,0,8,0"
+                    Click="AddButton_Click"/>
+
+            <Button x:Name="EditButton"
+                    Content="Изменить"
+                    Width="90"
+                    Height="32"
+                    Margin="0,0,8,0"
+                    IsEnabled="False"
+                    Click="EditButton_Click"/>
+
+            <Button x:Name="DeleteButton"
+                    Content="Удалить"
+                    Width="90"
+                    Height="32"
+                    IsEnabled="False"
+                    Click="DeleteButton_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="RecipeDataGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  RowHeaderWidth="0"
+                  SelectionChanged="RecipeDataGrid_SelectionChanged">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ингредиент"
+                                    Binding="{Binding IngredientName}"
+                                    Width="200"/>
+
+                <DataGridTextColumn Header="Количество на порцию"
+                                    Binding="{Binding Quantity, StringFormat=N3}"
+                                    Width="170"/>
+
+                <DataGridTextColumn Header="Ед. изм."
+                                    Binding="{Binding UnitName}"
+                                    Width="100"/>
+
+                <DataGridTextColumn Header="Остаток на складе"
+                                    Binding="{Binding Stock, StringFormat=N3}"
+                                    Width="150"/>
+
+                <DataGridTextColumn Header="Срок годности"
+                                    Binding="{Binding ExpirationDate, StringFormat=dd.MM.yyyy}"
+                                    Width="130"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="3" Margin="0,15,0,0">
+            <TextBlock x:Name="CountText"
+                       VerticalAlignment="Center"
+                       Foreground="Gray"/>
+
+            <Button Content="Закрыть"
+                    Width="100"
+                    Height="32"
+                    HorizontalAlignment="Right"
+                    Click="CloseButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

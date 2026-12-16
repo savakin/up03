@@ -1,0 +1,126 @@
+﻿<Window x:Class="RestaurantMenu.Windows.DishesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Блюда"
+        Height="600"
+        Width="1000"
+        MinHeight="450"
+        MinWidth="750"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Блюда"
+                   FontSize="24"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="SearchTextBox"
+                         Width="220"
+                         Height="30"
+                         Padding="6"
+                         VerticalContentAlignment="Center"
+                         TextChanged="SearchTextBox_TextChanged"/>
+
+                <Button Content="Сбросить"
+                        Width="85"
+                        Height="30"
+                        Margin="8,0,0,0"
+                        Click="ResetSearchButton_Click"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal">
+
+                <Button x:Name="RecipeButton"
+        Content="Рецептура"
+        Width="90"
+        Height="30"
+        Margin="5,0"
+        IsEnabled="False"
+        Click="RecipeButton_Click"/>
+
+                <Button x:Name="AddButton"
+                        Content="Добавить"
+                        Width="85"
+                        Height="30"
+                        Margin="5,0"
+                        Click="AddButton_Click"/>
+
+                <Button x:Name="EditButton"
+                        Content="Изменить"
+                        Width="85"
+                        Height="30"
+                        Margin="5,0"
+                        IsEnabled="False"
+                        Click="EditButton_Click"/>
+
+                <Button x:Name="BlockButton"
+                        Content="Блокировать"
+                        Width="110"
+                        Height="30"
+                        Margin="5,0"
+                        IsEnabled="False"
+                        Click="BlockButton_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <DataGrid x:Name="DishesDataGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  RowHeaderWidth="0"
+                  SelectionChanged="DishesDataGrid_SelectionChanged">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название"
+                                    Binding="{Binding Name}"
+                                    Width="170"/>
+
+                <DataGridTextColumn Header="Описание"
+                                    Binding="{Binding Description}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Цена"
+                                    Binding="{Binding Price, StringFormat=N2}"
+                                    Width="90"/>
+
+                <DataGridTextColumn Header="Статус"
+                                    Binding="{Binding StatusText}"
+                                    Width="120"/>
+
+                <DataGridTextColumn Header="Причина блокировки"
+                                    Binding="{Binding BlockReason}"
+                                    Width="180"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="3"
+                Content="Закрыть"
+                Width="100"
+                Height="32"
+                HorizontalAlignment="Right"
+                Margin="0,15,0,0"
+                Click="CloseButton_Click"/>
+
+    </Grid>
+</Window>

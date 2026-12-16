@@ -1,0 +1,90 @@
+﻿<Window x:Class="RestaurantMenu.Windows.IngredientEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ингредиент"
+        Height="440"
+        Width="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="WindowTitleText"
+                   Text="Добавление ингредиента"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock Text="Название ингредиента"/>
+
+            <TextBox x:Name="NameTextBox"
+                     Height="32"
+                     Padding="6"
+                     Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,15">
+            <TextBlock Text="Единица измерения"/>
+
+            <ComboBox x:Name="UnitComboBox"
+                      Height="32"
+                      Padding="5"
+                      Margin="0,5,0,0"
+                      DisplayMemberPath="Name"
+                      SelectedValuePath="ID"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,15">
+            <TextBlock Text="Срок годности (необязательно)"/>
+
+            <DatePicker x:Name="ExpirationDatePicker"
+                        Height="32"
+                        Margin="0,5,0,0"
+                        SelectedDateFormat="Short"/>
+        </StackPanel>
+
+        <StackPanel x:Name="QuantityPanel"
+                    Grid.Row="4">
+
+            <TextBlock Text="Начальный остаток"/>
+
+            <TextBox x:Name="QuantityTextBox"
+                     Height="32"
+                     Padding="6"
+                     Margin="0,5,0,5"
+                     Text="0"/>
+
+            <TextBlock Text="Начальное количество будет записано в приход."
+                       FontSize="11"
+                       Foreground="Gray"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom">
+
+            <Button Content="Сохранить"
+                    Width="100"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="SaveButton_Click"/>
+
+            <Button Content="Отмена"
+                    Width="90"
+                    Height="35"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

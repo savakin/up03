@@ -1,0 +1,667 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище RestaurantMenuModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Dishes_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Status" Type="bit" Nullable="false" />
+          <Property Name="BlockReason" Type="nvarchar" MaxLength="300" />
+        </EntityType>
+        <EntityType Name="Expense_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IngredientID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="ExpenseDate" Type="datetime" Nullable="false" />
+          <Property Name="Reason" Type="nvarchar" MaxLength="300" />
+        </EntityType>
+        <EntityType Name="Income_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IngredientID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="IncomeDate" Type="datetime" Nullable="false" />
+          <Property Name="Comment" Type="nvarchar" MaxLength="300" />
+        </EntityType>
+        <EntityType Name="Ingredients_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="UnitID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="ExpirationDate" Type="date" />
+        </EntityType>
+        <EntityType Name="OrderItems_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderID" Type="int" Nullable="false" />
+          <Property Name="DishID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Orders_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="OrderDate" Type="datetime" Nullable="false" />
+          <Property Name="TotalPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Recipes_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DishID" Type="int" Nullable="false" />
+          <Property Name="IngredientID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Roles_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Units_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Patronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="RoleID" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Expense_Ingredients_MENU">
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="1" />
+          <End Role="Expense_MENU" Type="Self.Expense_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredients_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Expense_MENU">
+              <PropertyRef Name="IngredientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Income_Ingredients_MENU">
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="1" />
+          <End Role="Income_MENU" Type="Self.Income_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredients_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Income_MENU">
+              <PropertyRef Name="IngredientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredients_Units_MENU">
+          <End Role="Units_MENU" Type="Self.Units_MENU" Multiplicity="1" />
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Units_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ingredients_MENU">
+              <PropertyRef Name="UnitID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderItems_Dishes_MENU">
+          <End Role="Dishes_MENU" Type="Self.Dishes_MENU" Multiplicity="1" />
+          <End Role="OrderItems_MENU" Type="Self.OrderItems_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dishes_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="OrderItems_MENU">
+              <PropertyRef Name="DishID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderItems_Orders_MENU">
+          <End Role="Orders_MENU" Type="Self.Orders_MENU" Multiplicity="1" />
+          <End Role="OrderItems_MENU" Type="Self.OrderItems_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Orders_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="OrderItems_MENU">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Users_MENU">
+          <End Role="Users_MENU" Type="Self.Users_MENU" Multiplicity="1" />
+          <End Role="Orders_MENU" Type="Self.Orders_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Orders_MENU">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Recipes_Dishes_MENU">
+          <End Role="Dishes_MENU" Type="Self.Dishes_MENU" Multiplicity="1" />
+          <End Role="Recipes_MENU" Type="Self.Recipes_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dishes_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Recipes_MENU">
+              <PropertyRef Name="DishID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Recipes_Ingredients_MENU">
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="1" />
+          <End Role="Recipes_MENU" Type="Self.Recipes_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredients_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Recipes_MENU">
+              <PropertyRef Name="IngredientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles_MENU">
+          <End Role="Roles_MENU" Type="Self.Roles_MENU" Multiplicity="1" />
+          <End Role="Users_MENU" Type="Self.Users_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Users_MENU">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище RestaurantMenuModelContainer">
+          <EntitySet Name="Dishes_MENU" EntityType="Self.Dishes_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Expense_MENU" EntityType="Self.Expense_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Income_MENU" EntityType="Self.Income_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Ingredients_MENU" EntityType="Self.Ingredients_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderItems_MENU" EntityType="Self.OrderItems_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Orders_MENU" EntityType="Self.Orders_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Recipes_MENU" EntityType="Self.Recipes_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles_MENU" EntityType="Self.Roles_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Units_MENU" EntityType="Self.Units_MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users_MENU" EntityType="Self.Users_MENU" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Expense_Ingredients_MENU" Association="Self.FK_Expense_Ingredients_MENU">
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+            <End Role="Expense_MENU" EntitySet="Expense_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Income_Ingredients_MENU" Association="Self.FK_Income_Ingredients_MENU">
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+            <End Role="Income_MENU" EntitySet="Income_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredients_Units_MENU" Association="Self.FK_Ingredients_Units_MENU">
+            <End Role="Units_MENU" EntitySet="Units_MENU" />
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderItems_Dishes_MENU" Association="Self.FK_OrderItems_Dishes_MENU">
+            <End Role="Dishes_MENU" EntitySet="Dishes_MENU" />
+            <End Role="OrderItems_MENU" EntitySet="OrderItems_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderItems_Orders_MENU" Association="Self.FK_OrderItems_Orders_MENU">
+            <End Role="Orders_MENU" EntitySet="Orders_MENU" />
+            <End Role="OrderItems_MENU" EntitySet="OrderItems_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Users_MENU" Association="Self.FK_Orders_Users_MENU">
+            <End Role="Users_MENU" EntitySet="Users_MENU" />
+            <End Role="Orders_MENU" EntitySet="Orders_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Recipes_Dishes_MENU" Association="Self.FK_Recipes_Dishes_MENU">
+            <End Role="Dishes_MENU" EntitySet="Dishes_MENU" />
+            <End Role="Recipes_MENU" EntitySet="Recipes_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Recipes_Ingredients_MENU" Association="Self.FK_Recipes_Ingredients_MENU">
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+            <End Role="Recipes_MENU" EntitySet="Recipes_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles_MENU" Association="Self.FK_Users_Roles_MENU">
+            <End Role="Roles_MENU" EntitySet="Roles_MENU" />
+            <End Role="Users_MENU" EntitySet="Users_MENU" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="RestaurantMenuModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Dishes_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Status" Type="Boolean" Nullable="false" />
+          <Property Name="BlockReason" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="OrderItems_MENU" Relationship="Self.FK_OrderItems_Dishes_MENU" FromRole="Dishes_MENU" ToRole="OrderItems_MENU" />
+          <NavigationProperty Name="Recipes_MENU" Relationship="Self.FK_Recipes_Dishes_MENU" FromRole="Dishes_MENU" ToRole="Recipes_MENU" />
+        </EntityType>
+        <EntityType Name="Expense_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IngredientID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="ExpenseDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Reason" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Ingredients_MENU" Relationship="Self.FK_Expense_Ingredients_MENU" FromRole="Expense_MENU" ToRole="Ingredients_MENU" />
+        </EntityType>
+        <EntityType Name="Income_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IngredientID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="IncomeDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Comment" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Ingredients_MENU" Relationship="Self.FK_Income_Ingredients_MENU" FromRole="Income_MENU" ToRole="Ingredients_MENU" />
+        </EntityType>
+        <EntityType Name="Ingredients_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UnitID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="ExpirationDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Expense_MENU" Relationship="Self.FK_Expense_Ingredients_MENU" FromRole="Ingredients_MENU" ToRole="Expense_MENU" />
+          <NavigationProperty Name="Income_MENU" Relationship="Self.FK_Income_Ingredients_MENU" FromRole="Ingredients_MENU" ToRole="Income_MENU" />
+          <NavigationProperty Name="Units_MENU" Relationship="Self.FK_Ingredients_Units_MENU" FromRole="Ingredients_MENU" ToRole="Units_MENU" />
+          <NavigationProperty Name="Recipes_MENU" Relationship="Self.FK_Recipes_Ingredients_MENU" FromRole="Ingredients_MENU" ToRole="Recipes_MENU" />
+        </EntityType>
+        <EntityType Name="OrderItems_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderID" Type="Int32" Nullable="false" />
+          <Property Name="DishID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Dishes_MENU" Relationship="Self.FK_OrderItems_Dishes_MENU" FromRole="OrderItems_MENU" ToRole="Dishes_MENU" />
+          <NavigationProperty Name="Orders_MENU" Relationship="Self.FK_OrderItems_Orders_MENU" FromRole="OrderItems_MENU" ToRole="Orders_MENU" />
+        </EntityType>
+        <EntityType Name="Orders_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TotalPrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="OrderItems_MENU" Relationship="Self.FK_OrderItems_Orders_MENU" FromRole="Orders_MENU" ToRole="OrderItems_MENU" />
+          <NavigationProperty Name="Users_MENU" Relationship="Self.FK_Orders_Users_MENU" FromRole="Orders_MENU" ToRole="Users_MENU" />
+        </EntityType>
+        <EntityType Name="Recipes_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DishID" Type="Int32" Nullable="false" />
+          <Property Name="IngredientID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="10" Scale="3" Nullable="false" />
+          <NavigationProperty Name="Dishes_MENU" Relationship="Self.FK_Recipes_Dishes_MENU" FromRole="Recipes_MENU" ToRole="Dishes_MENU" />
+          <NavigationProperty Name="Ingredients_MENU" Relationship="Self.FK_Recipes_Ingredients_MENU" FromRole="Recipes_MENU" ToRole="Ingredients_MENU" />
+        </EntityType>
+        <EntityType Name="Roles_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Users_MENU" Relationship="Self.FK_Users_Roles_MENU" FromRole="Roles_MENU" ToRole="Users_MENU" />
+        </EntityType>
+        <EntityType Name="Units_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Ingredients_MENU" Relationship="Self.FK_Ingredients_Units_MENU" FromRole="Units_MENU" ToRole="Ingredients_MENU" />
+        </EntityType>
+        <EntityType Name="Users_MENU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RoleID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Orders_MENU" Relationship="Self.FK_Orders_Users_MENU" FromRole="Users_MENU" ToRole="Orders_MENU" />
+          <NavigationProperty Name="Roles_MENU" Relationship="Self.FK_Users_Roles_MENU" FromRole="Users_MENU" ToRole="Roles_MENU" />
+        </EntityType>
+        <Association Name="FK_OrderItems_Dishes_MENU">
+          <End Role="Dishes_MENU" Type="Self.Dishes_MENU" Multiplicity="1" />
+          <End Role="OrderItems_MENU" Type="Self.OrderItems_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dishes_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="OrderItems_MENU">
+              <PropertyRef Name="DishID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Recipes_Dishes_MENU">
+          <End Role="Dishes_MENU" Type="Self.Dishes_MENU" Multiplicity="1" />
+          <End Role="Recipes_MENU" Type="Self.Recipes_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dishes_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Recipes_MENU">
+              <PropertyRef Name="DishID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Expense_Ingredients_MENU">
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="1" />
+          <End Role="Expense_MENU" Type="Self.Expense_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredients_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Expense_MENU">
+              <PropertyRef Name="IngredientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Income_Ingredients_MENU">
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="1" />
+          <End Role="Income_MENU" Type="Self.Income_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredients_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Income_MENU">
+              <PropertyRef Name="IngredientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredients_Units_MENU">
+          <End Role="Units_MENU" Type="Self.Units_MENU" Multiplicity="1" />
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Units_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ingredients_MENU">
+              <PropertyRef Name="UnitID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Recipes_Ingredients_MENU">
+          <End Role="Ingredients_MENU" Type="Self.Ingredients_MENU" Multiplicity="1" />
+          <End Role="Recipes_MENU" Type="Self.Recipes_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredients_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Recipes_MENU">
+              <PropertyRef Name="IngredientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderItems_Orders_MENU">
+          <End Role="Orders_MENU" Type="Self.Orders_MENU" Multiplicity="1" />
+          <End Role="OrderItems_MENU" Type="Self.OrderItems_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Orders_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="OrderItems_MENU">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Users_MENU">
+          <End Role="Users_MENU" Type="Self.Users_MENU" Multiplicity="1" />
+          <End Role="Orders_MENU" Type="Self.Orders_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Orders_MENU">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles_MENU">
+          <End Role="Roles_MENU" Type="Self.Roles_MENU" Multiplicity="1" />
+          <End Role="Users_MENU" Type="Self.Users_MENU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles_MENU">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Users_MENU">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user41_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Dishes_MENU" EntityType="Self.Dishes_MENU" />
+          <EntitySet Name="Expense_MENU" EntityType="Self.Expense_MENU" />
+          <EntitySet Name="Income_MENU" EntityType="Self.Income_MENU" />
+          <EntitySet Name="Ingredients_MENU" EntityType="Self.Ingredients_MENU" />
+          <EntitySet Name="OrderItems_MENU" EntityType="Self.OrderItems_MENU" />
+          <EntitySet Name="Orders_MENU" EntityType="Self.Orders_MENU" />
+          <EntitySet Name="Recipes_MENU" EntityType="Self.Recipes_MENU" />
+          <EntitySet Name="Roles_MENU" EntityType="Self.Roles_MENU" />
+          <EntitySet Name="Units_MENU" EntityType="Self.Units_MENU" />
+          <EntitySet Name="Users_MENU" EntityType="Self.Users_MENU" />
+          <AssociationSet Name="FK_OrderItems_Dishes_MENU" Association="Self.FK_OrderItems_Dishes_MENU">
+            <End Role="Dishes_MENU" EntitySet="Dishes_MENU" />
+            <End Role="OrderItems_MENU" EntitySet="OrderItems_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Recipes_Dishes_MENU" Association="Self.FK_Recipes_Dishes_MENU">
+            <End Role="Dishes_MENU" EntitySet="Dishes_MENU" />
+            <End Role="Recipes_MENU" EntitySet="Recipes_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Expense_Ingredients_MENU" Association="Self.FK_Expense_Ingredients_MENU">
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+            <End Role="Expense_MENU" EntitySet="Expense_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Income_Ingredients_MENU" Association="Self.FK_Income_Ingredients_MENU">
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+            <End Role="Income_MENU" EntitySet="Income_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredients_Units_MENU" Association="Self.FK_Ingredients_Units_MENU">
+            <End Role="Units_MENU" EntitySet="Units_MENU" />
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Recipes_Ingredients_MENU" Association="Self.FK_Recipes_Ingredients_MENU">
+            <End Role="Ingredients_MENU" EntitySet="Ingredients_MENU" />
+            <End Role="Recipes_MENU" EntitySet="Recipes_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderItems_Orders_MENU" Association="Self.FK_OrderItems_Orders_MENU">
+            <End Role="Orders_MENU" EntitySet="Orders_MENU" />
+            <End Role="OrderItems_MENU" EntitySet="OrderItems_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Users_MENU" Association="Self.FK_Orders_Users_MENU">
+            <End Role="Users_MENU" EntitySet="Users_MENU" />
+            <End Role="Orders_MENU" EntitySet="Orders_MENU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles_MENU" Association="Self.FK_Users_Roles_MENU">
+            <End Role="Roles_MENU" EntitySet="Roles_MENU" />
+            <End Role="Users_MENU" EntitySet="Users_MENU" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище RestaurantMenuModelContainer" CdmEntityContainer="user41_dbEntities">
+          <EntitySetMapping Name="Dishes_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Dishes_MENU">
+              <MappingFragment StoreEntitySet="Dishes_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="BlockReason" ColumnName="BlockReason" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Expense_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Expense_MENU">
+              <MappingFragment StoreEntitySet="Expense_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="IngredientID" ColumnName="IngredientID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ExpenseDate" ColumnName="ExpenseDate" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Income_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Income_MENU">
+              <MappingFragment StoreEntitySet="Income_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="IngredientID" ColumnName="IngredientID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="IncomeDate" ColumnName="IncomeDate" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ingredients_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Ingredients_MENU">
+              <MappingFragment StoreEntitySet="Ingredients_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="UnitID" ColumnName="UnitID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ExpirationDate" ColumnName="ExpirationDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderItems_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.OrderItems_MENU">
+              <MappingFragment StoreEntitySet="OrderItems_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="DishID" ColumnName="DishID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Orders_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Orders_MENU">
+              <MappingFragment StoreEntitySet="Orders_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Recipes_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Recipes_MENU">
+              <MappingFragment StoreEntitySet="Recipes_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="DishID" ColumnName="DishID" />
+                <ScalarProperty Name="IngredientID" ColumnName="IngredientID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Roles_MENU">
+              <MappingFragment StoreEntitySet="Roles_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Units_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Units_MENU">
+              <MappingFragment StoreEntitySet="Units_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users_MENU">
+            <EntityTypeMapping TypeName="RestaurantMenuModel.Users_MENU">
+              <MappingFragment StoreEntitySet="Users_MENU">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
